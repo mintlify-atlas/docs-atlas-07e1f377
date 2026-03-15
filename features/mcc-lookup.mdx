@@ -1,0 +1,45 @@
+---
+title: "MCC lookup"
+description: "Search Merchant Category Codes by name, number, or known merchant."
+---
+
+A **Merchant Category Code (MCC)** is a four-digit number assigned by card networks to classify the type of business where a transaction occurs. Credit card reward programs use MCCs to apply different earning rates — for example, a card might earn 5x points at grocery stores (MCC 5411) but only 1x points on general purchases.
+
+Knowing the correct MCC for a merchant before you run a reward calculation ensures you get an accurate result.
+
+## How to search
+
+<Steps>
+  <Step title="Open the MCC Lookup page">
+    Navigate to the MCC Lookup tool from the main navigation.
+  </Step>
+  <Step title="Type in the search box">
+    Start typing a merchant name, category name, or MCC number. Results appear automatically as you type — there is no need to press Enter. Searching is debounced, so results update shortly after you stop typing.
+  </Step>
+  <Step title="Review the results">
+    Matching MCC cards are displayed in a grid. Each card shows the category name, MCC code, industry classification, and a list of known merchants that typically fall under that code.
+  </Step>
+</Steps>
+
+<Note>
+  The search field placeholder reads "Search by merchant name (e.g., Netflix, Amazon)...". You can also search by partial MCC number or category keyword.
+</Note>
+
+## Search result fields
+
+Each result card shows the following information:
+
+| Field | Description |
+|---|---|
+| Category name | The official name of the merchant category (e.g., "Grocery Stores, Supermarkets"). |
+| MCC | The four-digit merchant category code. |
+| Industry | The broader industry group the category belongs to (e.g., "Retail Outlet Services"). |
+| Similar merchants | Up to 5 known merchants that commonly use this MCC. Hover the `+N` chip to see additional merchants. |
+
+## Reporting missing or incorrect data
+
+If you cannot find a merchant or notice that a merchant is listed under the wrong MCC, use the **Report Issue** button at the bottom of the page. The report form lets you describe what is missing or incorrect so the database can be updated.
+
+<Tip>
+  Before running a calculation in the [Reward Calculator](/features/reward-calculator), use MCC Lookup to confirm the exact code for the merchant where you plan to spend. Many cards have elevated earning rates on specific MCCs, and using the wrong code will produce an inaccurate result.
+</Tip>

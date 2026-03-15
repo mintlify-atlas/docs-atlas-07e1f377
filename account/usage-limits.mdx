@@ -1,0 +1,74 @@
+---
+title: "Usage limits"
+description: "Understand daily usage limits for CCReward features and how to get unlimited access."
+---
+
+CCReward enforces per-feature daily usage limits for free-tier users on the web app. The limits apply to all users — both anonymous guests and signed-in accounts — when using the web app. The backend is the authoritative source; the web app displays a badge to give you an at-a-glance count.
+
+## Daily limits per feature
+
+| Feature | Daily limit (web) |
+|---|---|
+| Reward Calculator | 10 calculations/day |
+| Best Card Finder | 10 calculations/day |
+| Transfer Calculator | 10 calculations/day |
+| MCC Lookup | Unlimited |
+
+Limits reset at midnight UTC each day.
+
+## How limits are tracked
+
+The Cloudflare API backend tracks usage per user per day using Cloudflare KV. Every API response for a rate-limited feature includes two custom headers:
+
+- `X-Feature-Used` — how many times the feature has been used today.
+- `X-Feature-Remaining` — how many uses remain today.
+
+The web app reads these headers and caches the values in memory. The cached values drive the badge display and locally block requests once the limit is reached. If the in-memory cache is empty (for example, on a fresh page load), the app optimistically assumes full quota until the first API response arrives.
+
+<Note>
+  The backend 429 response is the definitive enforcement point. The in-memory cache is a UI convenience — it is not a security boundary.
+</Note>
+
+## Usage badge
+
+While you are signed in, a `UsageRemainingBadge` appears in the UI for each rate-limited feature. The badge shows how many uses remain for that feature today. The count updates after each API call as new response headers arrive.
+
+The badge reflects the most recently received header value. Between requests, it may be one ahead of the true backend count because the app decrements it optimistically after a successful call.
+
+## When you reach the limit
+
+Once your remaining count for a feature hits zero:
+
+- The feature's Calculate button is disabled.
+- A message is shown: _"Daily free limit reached (10/day). Download the CCReward app for more."_
+- Any attempt that bypasses the local check will receive an HTTP 429 from the backend.
+
+The limit resets the next day at midnight UTC. There is no way to purchase additional web quota; the mobile app is the path to unlimited access.
+
+## Anonymous vs signed-in users
+
+Both anonymous guests and signed-in users share the same daily limit (10/day per feature) on the web. The key difference is not the quota size but what happens when you hit the limit:
+
+<Tabs>
+  <Tab title="Anonymous (guest)">
+    - Subject to the same 10/day limit.
+    - Usage is tracked by IP address or session identifier on the backend.
+    - No account to log in to if you hit the limit early.
+    - Data from calculations is not saved.
+  </Tab>
+  <Tab title="Signed in">
+    - Subject to the same 10/day limit on the web.
+    - Usage is tracked against your account.
+    - Cards and preferences are saved between sessions.
+    - Signing in gives access to Best Card Finder and My Cards — anonymous users cannot use these regardless of quota.
+  </Tab>
+</Tabs>
+
+## Getting unlimited access
+
+<Tip>
+  Download the CCReward mobile app to remove daily limits entirely. The app is available for iOS and Android.
+
+  - [App Store (iOS)](https://apps.apple.com/in/app/ccreward/id6736835206)
+  - [Google Play (Android)](https://play.google.com/store/apps/details?id=app.ccreward)
+</Tip>

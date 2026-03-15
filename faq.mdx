@@ -1,0 +1,146 @@
+---
+title: "Frequently asked questions"
+description: "Common questions and answers about using CCReward"
+---
+
+<AccordionGroup>
+  <Accordion title="What is CCReward?">
+    CCReward is a comprehensive credit card rewards calculator for India and Singapore. It helps you calculate reward points or cashback for any transaction, find the best card in your wallet for a given spend, look up Merchant Category Codes (MCCs), and compare transfer partners for airline and hotel programs.
+
+    The app supports 20+ banks in India (including HDFC, ICICI, Axis, SBI, Kotak, and AMEX) and 15+ banks in Singapore (including DBS, OCBC, UOB, Citi, and HSBC). Calculations use actual MCCs for accuracy, not broad spending categories.
+  </Accordion>
+
+  <Accordion title="Is CCReward free to use?">
+    Yes. CCReward is free for personal use on both the web app and the mobile apps. No subscription or payment is required.
+
+    The web app enforces daily limits for computationally intensive features — see [Usage limits](/account/usage-limits) for details. The mobile apps have no daily limits.
+  </Accordion>
+
+  <Accordion title="Do I need to create an account?">
+    No. You can use the Reward Calculator without signing in. Anonymous users can perform up to 10 calculations per day.
+
+    Signing in with Google unlocks additional features:
+
+    - **My Cards portfolio** — save your cards and reuse them without re-selecting each time
+    - **Best Card Finder** — compare all your saved cards in a single click
+    - **Transfer Calculator** — calculate transfer partner ratios for your cards
+    - **Cross-device sync** — your saved cards are available on web, iOS, and Android
+
+    <Note>
+      CCReward uses Google Sign-In only. No username/password account creation is available.
+    </Note>
+  </Accordion>
+
+  <Accordion title="What are usage limits?">
+    Free-tier users on the web app are limited to **10 uses per day** for each of the following features:
+
+    | Feature | Daily limit (web) |
+    |---|---|
+    | Reward Calculator | 10 per day |
+    | Best Card Finder | 10 per day |
+    | Transfer Calculator | 10 per day |
+    | MCC Lookup | Unlimited |
+
+    Limits apply to both anonymous guests and signed-in users on the web. They reset at midnight UTC each day.
+
+    The limit is enforced by the Cloudflare backend. The web app displays a usage badge showing how many uses remain for each feature. When you hit the limit, the feature button is disabled until the next reset.
+
+    To remove daily limits entirely, download the CCReward mobile app for [iOS](https://apps.apple.com/in/app/ccreward/id6736835206) or [Android](https://play.google.com/store/apps/details?id=app.ccreward).
+  </Accordion>
+
+  <Accordion title="Why are my reward calculations different from what my bank shows?">
+    CCReward calculations are based on publicly available reward program data and are for reference purposes only. Discrepancies can occur for several reasons:
+
+    - Banks update their reward structures, MCC exclusions, or accelerated rates without advance notice
+    - Some cards apply additional eligibility conditions (minimum spend thresholds, tier requirements) that vary by account
+    - Your bank may classify the same transaction under a different MCC than the one you selected
+    - Promotional or bonus rewards active on your account are not reflected in CCReward's calculations
+
+    Always verify reward amounts with your bank before making significant financial decisions. The bank's official calculation is final and binding.
+  </Accordion>
+
+  <Accordion title="What is an MCC (Merchant Category Code)?">
+    A Merchant Category Code (MCC) is a four-digit number assigned by payment networks (Visa, Mastercard, Amex) to classify the type of business a merchant operates. For example:
+
+    - `5411` — Grocery stores and supermarkets
+    - `5541` — Service stations (fuel)
+    - `5812` — Eating places and restaurants
+    - `4511` — Airlines
+
+    Credit card reward programs use MCCs to determine which rate applies to a transaction. A card might offer 5x points at grocery stores (MCC 5411) but only 1x on general spends. CCReward uses the MCC you select to apply the correct reward rate, rather than guessing from a broad category.
+
+    Use the [MCC Lookup](/features/mcc-lookup) tool to search for the right code by merchant name or spending category.
+  </Accordion>
+
+  <Accordion title="Which banks and cards are supported?">
+    **India**
+
+    AMEX, AU, Axis, BOB, Canara, DBS, Equitas, Federal, HDFC, HSBC, ICICI, IDBI, IDFCFirst, IndusInd, Kotak, OneCard, PNB, RBL, SBI, SBM, SC, Union, YesBank
+
+    **Singapore**
+
+    AMEX, BOC, CIMB, Citi, DBS, DCS, GXS, HSBC, Maribank, Maybank, OCBC, POSB, SC, TrustBank, UOB
+
+    The full list of supported cards for each bank is available in the [India banks](/banks/india) and [Singapore banks](/banks/singapore) reference pages.
+  </Accordion>
+
+  <Accordion title="How do I add a missing bank or card?">
+    If you notice a bank or card that is not listed, use the **Bank or Card Missing?** feature within the app to submit the details. This sends the information directly to the CCReward team for prioritized review.
+
+    For code contributions, you can also open a pull request on the [GitHub repository](https://github.com/aashishvanand/ccreward-web). See the [Contributing](/contributing) page for instructions.
+
+    <Tip>
+      You cannot manually add a custom card to the calculator — cards must be added to the official dataset so that reward rules are accurate for all users.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Is my data safe with CCReward?">
+    CCReward collects minimal data:
+
+    - **Account data:** If you sign in with Google, CCReward stores only your name and email address in Firebase (Google Cloud).
+    - **Card portfolio:** Only the bank name and card name you select from the predefined list are stored — no card numbers, CVV, PIN, or OTP.
+    - **Calculations:** Transaction details entered for calculation are processed on Cloudflare's infrastructure in real-time and are not permanently stored.
+
+    You can delete individual cards from your portfolio at any time, or delete your entire account instantly from within the app. Deleting your account immediately removes all stored profile and card data from Firebase.
+
+    See [Privacy & terms](/privacy-and-terms) for the full privacy policy.
+  </Accordion>
+
+  <Accordion title="Is CCReward available as a mobile app?">
+    Yes. CCReward is available on both iOS and Android:
+
+    - [Download on the App Store](https://apps.apple.com/in/app/ccreward/id6736835206) — iOS
+    - [Get it on Google Play](https://play.google.com/store/apps/details?id=app.ccreward) — Android
+
+    The mobile apps have no daily usage limits and support offline access for cached data. Account data syncs automatically across web and mobile when you are signed in.
+  </Accordion>
+
+  <Accordion title="How do I use the Best Card Finder?">
+    The Best Card Finder compares all the cards in your My Cards portfolio for a specific transaction and ranks them by reward value.
+
+    To use it:
+
+    1. Sign in and add your cards to [My Cards](/features/my-cards).
+    2. Navigate to **Best Card** from the menu.
+    3. Select the MCC (optional but recommended), enter the spend amount, and choose local or international spend.
+    4. Click **Find Best Card** — CCReward ranks your cards from highest to lowest reward for that transaction.
+
+    The Best Card feature is limited to signed-in users. Anonymous guests cannot access it.
+  </Accordion>
+
+  <Accordion title="What are transfer partners?">
+    Transfer partners are airline frequent flyer programs and hotel loyalty programs to which you can convert credit card reward points. For example, some cards let you transfer points to Singapore Airlines KrisFlyer, Air India Flying Returns, or Marriott Bonvoy.
+
+    The [Transfer Calculator](/features/transfer-calculator) shows the transfer ratio for each partner (how many card points convert to how many partner miles or points) and lets you see the estimated value of a transfer before you commit.
+
+    <Note>
+      Transfer ratios change over time. Always verify the current ratio directly with your card issuer before initiating a transfer.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Does CCReward support international transactions?">
+    Yes. When entering a spend amount in the Reward Calculator, you can switch the currency from the default (INR or SGD) to any supported foreign currency. CCReward converts the amount using live exchange rates before calculating rewards.
+
+    Some cards award accelerated or reduced rates on international spends. If your card has a separate international rate, CCReward applies it automatically when you select a foreign currency.
+  </Accordion>
+</AccordionGroup>

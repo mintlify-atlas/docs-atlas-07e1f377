@@ -1,0 +1,141 @@
+---
+title: "Self-hosting setup"
+description: "Run CCReward on your own infrastructure with Cloudflare Pages or locally"
+---
+
+<Warning>
+  Self-hosting CCReward requires a Firebase project for authentication and data storage. Complete the [Firebase configuration](/self-hosting/firebase-configuration) before attempting to run the app.
+</Warning>
+
+## Prerequisites
+
+Before you begin, ensure your environment meets the following requirements:
+
+| Requirement | Version |
+| ----------- | ------- |
+| Node.js | `>=22.0.0` (`.nvmrc` pins `22`) |
+| npm | `>=10.0.0` |
+| Wrangler CLI | Installed via `devDependencies` (`wrangler ^4.73.0`) |
+
+<Tip>
+  Use [nvm](https://github.com/nvm-sh/nvm) to manage your Node.js version. Run `nvm use` in the project root to automatically switch to Node 22.
+</Tip>
+
+## Setup steps
+
+<Steps>
+  <Step title="Clone the repository">
+    ```bash
+    git clone https://github.com/aashishvanand/ccreward-web.git
+    cd ccreward-web
+    ```
+  </Step>
+
+  <Step title="Install dependencies">
+    The project uses `legacy-peer-deps=true` (set in `.npmrc`). The `postinstall` script also installs the optional `sharp` package for image processing.
+
+    <CodeGroup>
+
+    ```bash npm
+    npm install
+    ```
+
+    ```bash yarn
+    yarn install
+    ```
+
+    </CodeGroup>
+  </Step>
+
+  <Step title="Configure environment variables">
+    Create a `.env.local` file in the project root and populate it with your Firebase and Cloudflare credentials.
+
+    ```bash
+    cp .env.local.example .env.local   # if an example file exists, otherwise create it manually
+    ```
+
+    See [Environment variables](/self-hosting/environment-variables) for the full list of required and optional variables.
+
+    <Warning>
+      Never commit `.env.local` to version control. It is already listed in `.gitignore`.
+    </Warning>
+  </Step>
+
+  <Step title="Set up Firebase">
+    Follow the [Firebase configuration](/self-hosting/firebase-configuration) guide to create a project, enable Authentication (Google Sign-in and Anonymous), and enable Firestore Database. Then copy the configuration values into your `.env.local` file.
+  </Step>
+
+  <Step title="Run the development server">
+    ```bash
+    npm run dev
+    ```
+
+    This runs `vinext dev`, which starts a local Cloudflare Workers-compatible development server. The app is available at `http://localhost:3000` by default.
+  </Step>
+</Steps>
+
+## npm scripts
+
+All scripts use `vinext`, a Vite-based build tool that wraps Next.js for Cloudflare Workers deployment.
+
+| Script | Command | Description |
+| ------ | ------- | ----------- |
+| `dev` | `vinext dev` | Start the local development server with hot reload |
+| `build` | `npm run prebuild:site && vinext build` | Fetch static data, generate the sitemap, then build the production bundle |
+| `start` | `vinext start` | Serve the production build locally |
+| `deploy:dev` | `vinext deploy --env dev` | Build and deploy to the `dev` Cloudflare Workers environment (`dev.ccreward.app`) |
+| `deploy:prod` | `vinext deploy --env prod` | Build and deploy to the `prod` Cloudflare Workers environment (`ccreward.app`) |
+| `analyze` | `cross-env ANALYZE=true npm run build` | Build with bundle analysis enabled |
+
+<Note>
+  Both `deploy:dev` and `deploy:prod` run `npm run clean:wrangler-deploy` (removes `.wrangler/deploy`) and `npm run prebuild:site` (fetches static data and regenerates the sitemap) before deploying.
+</Note>
+
+## Cloudflare deployment
+
+CCReward is deployed as a Cloudflare Worker using `wrangler.json`. The configuration defines two named environments.
+
+```json wrangler.json
+{
+  "name": "ccreward-web",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-03-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS"
+  },
+  "env": {
+    "dev": {
+      "name": "ccreward-web-dev",
+      "routes": [{"pattern": "dev.ccreward.app", "custom_domain": true}],
+      "kv_namespaces": [{"binding": "NEXT_CACHE_WORKERS_KV", "id": "..."}],
+      "r2_buckets": [
+        {"binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "ccreward-next-cache-dev"},
+        {"binding": "CCREWARD_BUCKET", "bucket_name": "ccreward"}
+      ]
+    },
+    "prod": {
+      "name": "ccreward-web-prod",
+      "routes": [{"pattern": "ccreward.app", "custom_domain": true}],
+      "kv_namespaces": [{"binding": "NEXT_CACHE_WORKERS_KV", "id": "..."}],
+      "r2_buckets": [
+        {"binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "ccreward-next-cache-prod"},
+        {"binding": "CCREWARD_BUCKET", "bucket_name": "ccreward"}
+      ]
+    }
+  }
+}
+```
+
+Key bindings used at runtime:
+
+- **`ASSETS`** — Serves static files from `./dist/client`
+- **`IMAGES`** — Cloudflare Images binding for on-the-fly image transformations
+- **`NEXT_CACHE_WORKERS_KV`** — KV namespace used for Next.js incremental cache
+- **`NEXT_INC_CACHE_R2_BUCKET`** — R2 bucket for Next.js incremental cache storage
+- **`CCREWARD_BUCKET`** — R2 bucket for CCReward application data
+
+<Info>
+  You will need to create the KV namespaces and R2 buckets in your own Cloudflare account and update `wrangler.json` with the correct IDs before deploying.
+</Info>

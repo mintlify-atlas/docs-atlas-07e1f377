@@ -1,0 +1,71 @@
+---
+title: "Best card finder"
+description: "Rank all your saved cards for any spend to find which earns the most."
+---
+
+The best card finder runs a reward calculation across all the cards in your [My Cards](/features/my-cards) collection simultaneously and ranks them by how much they earn for a given spend. Instead of checking each card individually, you get a single ranked list in one click.
+
+<Info>
+  The best card finder requires a signed-in account with at least 2 cards saved in My Cards.
+</Info>
+
+## How it works
+
+<Steps>
+  <Step title="Sign in and add cards">
+    Navigate to [My Cards](/features/my-cards) and ensure you have at least 2 cards saved. The best card finder cannot run with fewer than 2 cards.
+  </Step>
+  <Step title="Search for an MCC (optional)">
+    Type at least 2 characters to search for a merchant category. Selecting an MCC makes the ranking more precise for cards with category-specific earning rates.
+  </Step>
+  <Step title="Enter the spend amount and currency">
+    Enter the amount you intend to spend. Change the currency selector if spending in a foreign currency.
+  </Step>
+  <Step title="Fill in Advanced Mode inputs (optional)">
+    Expand the **Advanced Mode** accordion to answer card-specific questions for each card in your collection. This step is optional but improves accuracy for cards with conditional earning rules such as spend tiers, weekend multipliers, or partner merchant bonuses.
+  </Step>
+  <Step title="Click Calculate Best Card">
+    Click the button to run the calculation. All your saved cards are evaluated at once.
+  </Step>
+  <Step title="Review the ranked results">
+    The results appear as an ordered list. The top-ranked card is highlighted. Use the ranking mode toggle to switch between views.
+  </Step>
+</Steps>
+
+## Ranking modes
+
+After a calculation, three ranking modes are available via a toggle:
+
+<CardGroup cols={3}>
+  <Card title="Ranking by Points/Cashback" icon="trophy">
+    Ranks cards by the raw reward quantity — points earned, cashback amount, or miles. Use this to see which card generates the most reward units.
+  </Card>
+  <Card title="Ranking by Value" icon="indian-rupee">
+    Ranks cards by the estimated monetary value of the rewards in your local currency (INR or SGD). Use this to compare cards that earn in different reward currencies (points vs cashback vs miles).
+  </Card>
+  <Card title="Ranking by Miles" icon="plane">
+    Ranks cards by the number of air miles the rewards are equivalent to. Use this if you primarily redeem rewards for flights.
+  </Card>
+</CardGroup>
+
+## Advanced Mode
+
+The Advanced Mode accordion shows card-specific questions for each card in your collection that has conditional earning rules. Questions are filtered to those relevant to the MCC you selected — if no MCC is selected, all available questions for all your cards are shown.
+
+Answers are grouped by card and keyed to each card's earning formula. Filling in these fields is optional; leaving them blank causes the calculator to use the default earning rate for each card.
+
+<Tip>
+  If you have cards with earning multipliers that depend on spend thresholds (for example, 2x points on the first ₹50,000 per month), fill in the Advanced Mode inputs to get an accurate ranking. Without these answers, the calculator uses base earning rates.
+</Tip>
+
+## Requirements
+
+<Warning>
+  You must be signed in to use the best card finder. If you access the page without signing in, the card list will not load.
+
+  You must have at least **2 cards** saved in My Cards. Attempting to calculate with fewer cards will show an error.
+</Warning>
+
+## Usage limits
+
+Signed-in users on the free tier can run up to **10 best card calculations per day**. The remaining quota is displayed as a badge in the calculator when you are signed in. The limit resets daily.

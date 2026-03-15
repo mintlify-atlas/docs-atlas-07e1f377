@@ -1,0 +1,111 @@
+---
+title: "Authentication"
+description: "Sign in to CCReward to unlock all features including Best Card Finder and unlimited calculations."
+---
+
+CCReward supports two ways to use the app: as a signed-in user or as an anonymous guest. Some features are available to everyone; others require a signed-in account.
+
+## Sign-in methods
+
+CCReward uses Firebase Authentication. You can sign in with either:
+
+<CardGroup cols={2}>
+  <Card title="Google" icon="google">
+    Sign in using your Google account via a browser popup. Your Google profile name and email are used to identify your account.
+  </Card>
+  <Card title="Apple" icon="apple">
+    Sign in using your Apple ID via a browser popup. Your Apple ID email is used to identify your account. If you use Apple's private relay email feature, a relay address is used instead.
+  </Card>
+</CardGroup>
+
+Both methods use `signInWithPopup` from Firebase Auth. No password is created or stored by CCReward.
+
+## Sign-in flow
+
+<Steps>
+  <Step title="Open the sign-in prompt">
+    Click **Sign In** in the navigation header, or interact with a feature that requires an account. A sign-in dialog appears with buttons for Google and Apple.
+  </Step>
+  <Step title="Choose a provider">
+    Click **Sign in with Google** or **Sign in with Apple**. A browser popup opens for the selected provider.
+  </Step>
+  <Step title="Authenticate with your provider">
+    Complete the sign-in flow in the popup (selecting an account, entering your Apple ID password, completing two-factor authentication if required).
+  </Step>
+  <Step title="Return to CCReward">
+    The popup closes automatically and CCReward updates to reflect your signed-in state. Your saved cards and preferences load immediately.
+  </Step>
+</Steps>
+
+<Note>
+  Google One Tap may appear as an overlay prompt when you visit CCReward while not signed in. You can use it to sign in with a single tap, or dismiss it and sign in manually at any time.
+</Note>
+
+## Anonymous (guest) access
+
+You can use CCReward without signing in. Anonymous access lets you run calculations and explore features with daily usage limits, but your data is not saved.
+
+<Warning>
+  Anonymous sessions do not persist data across browser sessions or devices. Any calculations you run as a guest are not saved. There is no account to recover if you close the browser.
+</Warning>
+
+## Feature availability
+
+<Tabs>
+  <Tab title="Anonymous (guest)">
+    | Feature | Available |
+    |---|---|
+    | Reward Calculator | Yes — up to 10 calculations/day |
+    | Best Card Finder | No — requires sign-in and saved cards |
+    | Transfer Calculator | Yes — up to 10 calculations/day |
+    | MCC Lookup | Yes — unlimited |
+    | My Cards | No — requires sign-in |
+    | Portfolio sharing | No — requires sign-in |
+  </Tab>
+  <Tab title="Signed in">
+    | Feature | Available |
+    |---|---|
+    | Reward Calculator | Yes — up to 10 calculations/day (web) |
+    | Best Card Finder | Yes — up to 10 calculations/day (web) |
+    | Transfer Calculator | Yes — up to 10 calculations/day (web) |
+    | MCC Lookup | Yes — unlimited |
+    | My Cards | Yes — cards saved to your account |
+    | Portfolio sharing | Yes |
+  </Tab>
+</Tabs>
+
+<Tip>
+  Download the CCReward mobile app (iOS or Android) to get unlimited calculations without daily limits.
+</Tip>
+
+## What data is stored
+
+When you sign in, CCReward stores the following data in Firebase Firestore:
+
+- **Your cards** — the cards you add to My Cards, including bank name, card name, card network, and your selected region (India or Singapore). Optional fields such as billing date, credit limit, and card tenure may also be stored if you choose to enter them.
+- **Account metadata** — your Firebase user ID, and a `createdAt` timestamp on first sign-in.
+
+CCReward does not store payment card numbers, CVVs, PINs, or transaction history. The reward calculation itself is stateless and not persisted.
+
+Card data written to Firestore is also synced to the Cloudflare API backend so it is available across the web app and mobile apps.
+
+## Signing out
+
+To sign out, open the account menu in the navigation header and select **Sign Out**. Signing out:
+
+- Clears your active session from Firebase Auth.
+- Removes your locally cached card data from browser storage.
+- Resets your in-memory usage limit counters.
+
+Your saved cards in Firestore are not deleted when you sign out. They are available again the next time you sign in.
+
+## Deleting your account
+
+Account deletion removes all your data permanently:
+
+1. Your card collection is deleted from Firestore.
+2. Your Firebase Auth account is deleted.
+3. Your local browser cache and usage counters are cleared.
+4. You are redirected to the home page.
+
+This action cannot be undone. To delete your account, go to account settings in the navigation header.

@@ -1,0 +1,119 @@
+---
+title: "Contributing"
+description: "How to contribute to CCReward — bug reports, feature requests, and code contributions"
+---
+
+CCReward is open source and welcomes contributions. There are several ways to help: reporting missing data, submitting code, or disclosing security issues.
+
+## Reporting a missing bank or card
+
+The fastest way to get a bank or card added is to use the **Bank or Card Missing?** feature inside the app. This submits the details directly to the CCReward team for prioritized review — no GitHub account required.
+
+If you prefer to contribute the data directly, open a pull request on the [GitHub repository](https://github.com/aashishvanand/ccreward-web) with the relevant reward rules.
+
+## Code contributions
+
+<Steps>
+  <Step title="Fork the repository">
+    Go to [github.com/aashishvanand/ccreward-web](https://github.com/aashishvanand/ccreward-web) and click **Fork** to create your own copy of the repository.
+  </Step>
+
+  <Step title="Create a feature branch">
+    Create a branch for your change. Use a descriptive name that reflects the work:
+
+    ```bash
+    git checkout -b feature/add-kotak-card
+    ```
+
+    Use the `feature/` prefix for new functionality and `fix/` for bug fixes.
+  </Step>
+
+  <Step title="Make your changes">
+    Implement your changes locally. To run the development server:
+
+    ```bash
+    # Install dependencies
+    npm install
+
+    # Start the dev server
+    npm run dev
+    ```
+
+    Refer to the [self-hosting setup guide](/self-hosting/setup) for the full local environment configuration, including Firebase credentials.
+  </Step>
+
+  <Step title="Commit your changes">
+    Write a clear, descriptive commit message:
+
+    ```bash
+    git commit -m 'Add Kotak Essentia credit card reward rules'
+    ```
+  </Step>
+
+  <Step title="Push and open a pull request">
+    Push your branch to your fork and open a pull request against the `main` branch of the upstream repository:
+
+    ```bash
+    git push origin feature/add-kotak-card
+    ```
+
+    In the pull request description, explain what you changed and why. Link to any relevant issues.
+  </Step>
+</Steps>
+
+## Reporting security vulnerabilities
+
+<Warning>
+  Do not open a public GitHub issue for security vulnerabilities. Doing so exposes all users before a fix is available.
+</Warning>
+
+If you discover a security issue in CCReward, follow responsible disclosure:
+
+1. Email [security@ccreward.app](mailto:security@ccreward.app) with a descriptive subject line and a clear description of the issue.
+2. You will receive an acknowledgement within 48 hours.
+3. The team will investigate and keep you informed of progress toward a fix.
+4. Once the issue is resolved, you may be asked to validate the fix before public disclosure.
+
+Make a good-faith effort to avoid privacy violations, data destruction, or service disruption during your investigation. Only the latest major version of CCReward receives active security updates.
+
+## Attribution requirements
+
+If you use, modify, or distribute CCReward — whether under the open source or commercial license — you must include attribution with the following three elements:
+
+1. **Project name:** ccreward.app
+2. **GitHub repository URL:** https://github.com/aashishvanand/ccreward-web
+3. **Author name:** Aashish Vivekanand
+
+Example attribution:
+
+```text
+This project is based on ccreward (https://github.com/aashishvanand/ccreward-web) by Aashish Vivekanand.
+```
+
+Attribution must be included in all copies and substantial portions of the software.
+
+## License
+
+CCReward uses a dual license model.
+
+**Open source license (non-commercial use)**
+
+The source code is freely available for personal use, educational purposes, and open source projects. Modifications and derivatives must be open-sourced under the same terms, and the copyright notice must be preserved.
+
+**Commercial license**
+
+<Warning>
+  Using CCReward as part of a business process, incorporating it into a commercial product, or any use that results in commercial advantage or monetary compensation requires a separate commercial license. The open source license does not cover commercial use.
+</Warning>
+
+Commercial licensing fees vary by company size:
+
+| Company size | Process |
+|---|---|
+| Small (1–10 employees) | Proposal via email |
+| Medium (11–250 employees) | Proposal via email |
+| Large (251+ employees) | Proposal via email |
+
+To obtain a commercial license, contact [support@ccreward.app](mailto:support@ccreward.app).
+
+The full license text is available in the [LICENSE file](https://github.com/aashishvanand/ccreward-web/blob/main/License.md) on GitHub.

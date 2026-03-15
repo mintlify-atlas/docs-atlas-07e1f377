@@ -1,0 +1,73 @@
+---
+title: "Reward calculator"
+description: "Calculate exact reward points, cashback, or miles for any credit card and spend."
+---
+
+The reward calculator computes exactly how many points, cashback, or miles a specific credit card earns for a given spend amount. It accounts for Merchant Category Codes (MCCs), foreign currency transactions, and card-specific earning conditions such as spend tiers or merchant restrictions.
+
+## How it works
+
+<Steps>
+  <Step title="Select a bank">
+    Choose the issuing bank from the dropdown. Banks are loaded based on your selected region (India or Singapore).
+  </Step>
+  <Step title="Select a card">
+    Once a bank is selected, choose the specific card. Only cards available for that bank in your region are shown.
+  </Step>
+  <Step title="Search for an MCC (optional)">
+    Type at least 2 characters in the MCC field to search by merchant category code, category name, or known merchant. For example, typing "amazon" or "5411" will surface matching categories. Selecting an MCC makes the calculation more precise for cards that earn differently by category.
+  </Step>
+  <Step title="Enter the spend amount and currency">
+    Enter the amount you plan to spend. If you are spending in a foreign currency, change the currency selector accordingly — the calculator handles currency conversion automatically.
+  </Step>
+  <Step title="Answer card-specific questions (if shown)">
+    Some cards have earning rules that depend on additional context — for example, whether the spend is on a weekend, whether it crosses a monthly threshold, or whether a specific merchant type applies. These questions appear automatically after you select the card.
+  </Step>
+  <Step title="Click Calculate">
+    The Calculate button is enabled once bank, card, and amount are filled in. Click it to receive your result.
+  </Step>
+</Steps>
+
+## Form fields
+
+| Field | Required | Description |
+|---|---|---|
+| Bank | Yes | The card-issuing bank, filtered by region. |
+| Card | Yes | The specific credit card product. |
+| MCC | No | Merchant Category Code for the transaction. Improves accuracy for category-based earning. |
+| Amount | Yes | The spend amount. Must be greater than zero. |
+| Currency | Yes | Defaults to the native currency of your region (INR or SGD). Change this if spending in a foreign currency. |
+| Additional questions | Conditional | Card-specific questions that appear when the selected card has conditional earning rules. |
+
+## Understanding the results
+
+After a successful calculation, the result panel shows the reward outcome for the selected card and spend:
+
+- **Points** — raw points earned, if the card earns in points.
+- **Cashback** — cashback amount, if the card earns cashback.
+- **Miles** — air miles earned, if the card earns miles.
+
+The result text is built from the card's reward formula and shows the precise quantity. If the spend earns nothing under the selected conditions (for example, a blocked MCC), the panel shows "No rewards earned".
+
+If you entered a foreign currency amount, a currency conversion note is shown beneath the result.
+
+## Usage limits
+
+<Note>
+  Anonymous users and signed-in users on the free tier can perform up to **10 calculations per day**. The remaining quota is shown as a badge in the top-right corner of the calculator when you are signed in. The limit resets daily. The backend enforces this limit; the badge is an optimistic local indicator.
+</Note>
+
+## Reporting issues
+
+Two reporting options appear after a calculation is performed:
+
+- **Report Missing Bank or Card** — use this if your bank or card does not appear in the dropdowns.
+- **Report Incorrect Reward** — use this if the calculated result does not match what your card actually earns. The report pre-fills the current bank, card, MCC, amount, and result so you do not need to re-enter them.
+
+## Adding a card to My Cards
+
+After a successful calculation, signed-in users see an **Add to My Cards** button if the calculated card is not already in their collection. Clicking it saves the card so it is available in the [Best Card Finder](/features/best-card-finder) without re-entering it each time.
+
+<Tip>
+  Use the [MCC Lookup](/features/mcc-lookup) tool to identify the right merchant category code before running a calculation. Using the correct MCC can significantly change the reward outcome for cards with category-based multipliers.
+</Tip>

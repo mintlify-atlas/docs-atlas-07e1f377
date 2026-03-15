@@ -1,0 +1,98 @@
+---
+title: "Managing your cards"
+description: "Add, view, and remove credit cards in your CCReward portfolio."
+---
+
+The My Cards page is your personal credit card portfolio. Cards saved here are used by the [Best Card Finder](/features/best-card-finder) to rank all your cards in a single calculation, without re-entering bank and card details each time.
+
+<Info>
+  My Cards requires a signed-in account. You are redirected to the home page if you visit `/my-cards` without signing in.
+</Info>
+
+## Where cards are stored
+
+Every card you add is written to two places simultaneously:
+
+1. **Firebase Firestore** — the primary source of truth. Your card collection lives under your user document in the `cards` map.
+2. **Cloudflare API backend** — a secondary sync so the data is available to mobile apps and other API consumers. If the Cloudflare write fails, it is treated as non-critical and does not block the operation.
+
+Cards are scoped to your region (India or Singapore). If you switch regions, the card list refreshes and shows only the cards you added while that region was active.
+
+Cards are cached in `localStorage` for up to 7 days to speed up page loads. The cache is cleared whenever you add, update, or delete a card, and on sign-out.
+
+## Adding a card
+
+There are two ways to add a card to your collection.
+
+### From the calculator results
+
+After running a reward calculation, a button labeled **Add to My Cards** appears below the result (only if the card is not already in your collection). Clicking it opens a confirmation and saves the card immediately.
+
+If you are not signed in, the button is labeled **Sign In & Add to My Cards** and prompts you to authenticate first.
+
+### From the My Cards page directly
+
+<Steps>
+  <Step title="Open My Cards">
+    Navigate to **My Cards** from the navigation header. The page loads your current card collection.
+  </Step>
+  <Step title="Open the Add Card dialog">
+    Tap the floating action button (speed dial) in the bottom-right corner of the page, then select **Add New Card**.
+  </Step>
+  <Step title="Select bank and card">
+    In the dialog, choose the issuing bank and then the specific card. Both fields are required.
+  </Step>
+  <Step title="Add optional details">
+    Optionally enter additional card details such as card network, billing date, credit limit, and card tenure (since date). These fields are not required for reward calculations.
+  </Step>
+  <Step title="Save the card">
+    Click **Add**. The card is written to Firestore and the Cloudflare API. Your card list refreshes automatically.
+  </Step>
+</Steps>
+
+<Note>
+  Duplicate cards are detected before saving. If the same bank and card name combination already exists in your collection, the add is blocked and you will see a message: _"This card is already in your collection."_
+</Note>
+
+## Viewing your cards
+
+Your cards are displayed as a list on the My Cards page. Each card shows the bank name and card name. You can tap a card to open the card details modal, which shows all stored fields and lets you edit optional details.
+
+If your portfolio is empty, the page shows an empty state prompt to add your first card.
+
+## Removing a card
+
+To remove a card:
+
+1. Locate the card in your My Cards list.
+2. Open the card item and select the delete action.
+3. The card is removed from Firestore and from the Cloudflare API backend. The list updates immediately.
+
+Card deletion cannot be undone. If you remove a card by mistake, you can re-add it using the Add Card dialog.
+
+## Best Card Finder requirement
+
+<Warning>
+  The Best Card Finder requires a minimum of **2 cards** in your collection. If you have only 1 card, a prompt appears on the My Cards page reminding you to add another card before you can use the Best Card Finder.
+</Warning>
+
+## Sharing your portfolio
+
+Once you have at least one card saved, a **Share Collection** action appears in the speed dial. This generates a shareable image of your card portfolio that you can download or share directly.
+
+## Tips for keeping your cards accurate
+
+<AccordionGroup>
+  <Accordion title="Keep your region set correctly before adding cards">
+    Cards are tagged with the region active at the time you add them. If you add an Indian card while your region is set to Singapore, it will not appear when you switch back to India. Always verify your region selector before adding cards.
+  </Accordion>
+  <Accordion title="Use the correct card name from the dropdown">
+    Card names in CCReward must match the names in the reward database exactly. Always select the card from the dropdown in the Add Card dialog rather than typing a free-form name.
+  </Accordion>
+  <Accordion title="Add all cards you carry regularly">
+    The Best Card Finder evaluates every card in your collection for each spend. The more cards you add, the more complete the comparison. Cards you rarely use are still worth adding — CCReward might surface a case where one of them earns more for a specific merchant category.
+  </Accordion>
+  <Accordion title="Cards are tied to your signed-in account">
+    Your card collection is linked to your Google or Apple sign-in. If you sign in on a different device with the same account, your cards are available there too. If you delete your account, all card data is permanently removed.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,128 @@
+---
+title: "How it works"
+description: "Understand how CCReward calculates credit card rewards using Merchant Category Codes"
+---
+
+CCReward takes a transaction — a bank, card, spend amount, currency, and merchant category — and returns exactly how many reward points, cashback, or miles you earn. This page explains the logic behind each step.
+
+## The calculation flow
+
+Every reward calculation follows the same pipeline:
+
+```
+Region → Bank → Card → MCC → Amount + Currency → Reward result
+```
+
+1. **Region** determines which banks and MCC reward rules are loaded.
+2. **Bank** narrows the available card portfolio.
+3. **Card** selects the specific reward programme and rate table.
+4. **MCC** (Merchant Category Code) picks the applicable earn rate for that card.
+5. **Amount + Currency** is converted to local currency (if needed) and applied against the earn rate.
+6. The API returns points, cashback, and/or miles earned.
+
+<AccordionGroup>
+  <Accordion title="What are Merchant Category Codes (MCCs)?">
+    MCCs are four-digit codes defined by card networks (Visa, Mastercard, Amex, etc.) that classify the primary business type of a merchant. Every merchant that accepts card payments is assigned exactly one MCC by their acquiring bank.
+
+    Common examples:
+
+    | MCC  | Category                        | Example merchants              |
+    | ---- | ------------------------------- | ------------------------------ |
+    | 5411 | Grocery Stores, Supermarkets    | BigBasket, FairPrice           |
+    | 5812 | Eating Places, Restaurants      | Swiggy, Zomato, GrabFood       |
+    | 4112 | Passenger Railways              | IRCTC, MRT top-up              |
+    | 5541 | Service Stations (Fuel)         | HPCL, Shell, Esso              |
+    | 4511 | Airlines                        | IndiGo, Singapore Airlines     |
+    | 5045 | Computers & Peripherals         | Apple Store, Dell              |
+
+    **Why MCCs matter for rewards:** Credit cards define earn rates per MCC rather than per merchant. A card might earn 5% cashback on MCC 5411 (Grocery) but only 1% on MCC 5999 (Miscellaneous Retail). Using the correct MCC is the single most important factor in getting an accurate reward estimate.
+
+    In CCReward, you can search by MCC number, category name, or a known merchant name — the app maps popular merchants to their MCCs so you don't need to look them up manually.
+
+    <Note>
+      The MCC is set by the merchant's bank, not by you or the card issuer. If a merchant is miscoded, the actual reward you receive may differ from the estimate.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Points, cashback, and miles — what's the difference?">
+    Credit card reward programmes fall into three broad types:
+
+    **Reward points** are proprietary units issued by the bank (e.g., HDFC Reward Points, Kotak Delight Points). Their monetary value depends on how you redeem them — statement credit, vouchers, or transfers to partner programmes. CCReward displays the raw points earned and, where the bank publishes a fixed redemption rate, an indicative rupee or dollar value.
+
+    **Cashback** is a direct percentage of the spend returned to your account, either as a statement credit or into a cashback wallet. CCReward displays cashback as a percentage and as an absolute amount in local currency.
+
+    **Miles** are earned by co-branded airline cards or travel reward cards (e.g., KrisFlyer miles on UOB cards, Air India miles on HDFC Diners). CCReward displays miles earned per transaction. Transfer ratios to airline frequent flyer programmes are shown where the bank publishes them.
+
+    Many cards offer a combination — for example, a base earn rate in points plus accelerated miles on airline MCCs. CCReward surfaces all applicable reward types from a single calculation.
+  </Accordion>
+
+  <Accordion title="Multi-currency support and exchange rate handling">
+    CCReward supports calculations in currencies beyond INR and SGD. When you select a foreign currency for a transaction, the following happens:
+
+    1. The amount is converted to your local currency using the latest exchange rate fetched by the backend.
+    2. The converted local-currency amount is passed to the reward engine, which applies the card's earn rate for international spend (which may differ from domestic).
+    3. The result is returned in local currency units (reward points or cashback in INR/SGD).
+
+    If exchange rates are temporarily unavailable, the API returns an `EXCHANGE_RATES_UNAVAILABLE` error and prompts you to retry in local currency.
+
+    <Info>
+      Some cards apply a separate, lower earn rate for international transactions (those not billed in the home currency). CCReward handles these cases automatically — select the foreign currency in the amount field to trigger the international rate where applicable.
+    </Info>
+  </Accordion>
+
+  <Accordion title="How the Best Card algorithm ranks cards">
+    The Best Card feature requires a signed-in account. It runs a parallel reward calculation across all cards in your **My Cards** collection for the same spend and returns a ranked list.
+
+    Cards are scored and ranked on three dimensions simultaneously:
+
+    | Rank dimension       | What it measures                                            |
+    | -------------------- | ----------------------------------------------------------- |
+    | **Points**           | Raw reward points earned                                    |
+    | **Value (INR/SGD)**  | Monetary value of points based on published redemption rate |
+    | **Miles**            | Airline miles or equivalent travel rewards earned           |
+
+    The card that tops any one dimension is highlighted as the best option for that spend type. This lets you choose the right card depending on your goal — maximising cashback, building a points balance, or earning miles for an upcoming trip.
+
+    <Tip>
+      Add all the cards you physically own to My Cards. The Best Card result is only as good as your card collection — a card you haven't added won't appear in the comparison.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Usage limits for anonymous vs. signed-in users">
+    CCReward enforces daily usage limits on compute-intensive features to maintain service availability.
+
+    | Feature         | Anonymous (signed-out) | Signed-in |
+    | --------------- | ---------------------- | --------- |
+    | Calculator      | 10 per day             | Unlimited |
+    | Best Card       | Not available          | 10 per day|
+    | Transfers       | Not available          | 10 per day|
+
+    Limits are tracked server-side per session (anonymous) or per account (signed-in) and reset daily. The current remaining count is shown as a badge in the calculator UI once usage begins.
+
+    When the daily limit is reached, the Calculate button is disabled and a message is shown. Signing in with Google unlocks unlimited calculator access and enables the Best Card and Transfers features.
+
+    <Note>
+      Usage counts are tracked by the backend. The count shown in the UI is an optimistic local estimate that synchronises with the backend after each successful calculation.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Region detection and switching">
+    On first load, CCReward calls a geo-detection endpoint (`/_geo`) backed by Cloudflare to identify your country. If your country is India or Singapore, the region is set automatically and saved to browser storage.
+
+    If you are outside India and Singapore (or using a VPN), a region selection modal appears prompting you to choose manually.
+
+    Region affects:
+    - Which banks appear in the bank dropdown
+    - Which MCC reward rules are applied (some MCCs and accelerated categories vary by region)
+    - The default currency in the amount field (INR or SGD)
+    - How reward values are displayed
+
+    You can change your region at any time from the header. Changing region resets the calculator form and reloads the bank list.
+  </Accordion>
+</AccordionGroup>
+
+## Data freshness
+
+Bank and card lists are cached in your browser for 24 hours after the first load. MCC search results are fetched in real time with a short debounce to avoid excessive requests.
+
+Reward rules (earn rates, exclusions, caps) are maintained in the CCReward backend and updated whenever banks announce programme changes. If you notice a rate that looks outdated, use the **Report incorrect reward** button below any calculation result.

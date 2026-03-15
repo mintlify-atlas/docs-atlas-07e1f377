@@ -1,0 +1,106 @@
+---
+title: "Firebase configuration"
+description: "Set up Firebase Authentication and Firestore for CCReward"
+---
+
+CCReward uses Firebase for user authentication (Google Sign-in and anonymous sessions) and Firestore as its database. You need a Firebase project before the app can run.
+
+<Warning>
+  Firestore security rules must be configured before exposing your instance to end users. Leaving the database in an open state allows any authenticated user to read and write all data.
+</Warning>
+
+## Setup steps
+
+<Steps>
+  <Step title="Create a Firebase project">
+    1. Open the [Firebase Console](https://console.firebase.google.com/).
+    2. Click **Add project** and follow the setup wizard.
+    3. You can disable Google Analytics for the project if you do not need it, or enable it to use `NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID` later.
+    4. Wait for the project to finish provisioning, then click **Continue**.
+  </Step>
+
+  <Step title="Add a web app">
+    1. From your project's overview page, click the web icon (**&lt;/&gt;**) to add a web app.
+    2. Enter a nickname for the app (for example, `ccreward-self-hosted`).
+    3. Do not enable Firebase Hosting — CCReward is deployed to Cloudflare Workers, not Firebase Hosting.
+    4. Click **Register app**.
+    5. Firebase will display a `firebaseConfig` object. Copy these values — you will need them in the next step.
+
+    ```javascript
+    const firebaseConfig = {
+      apiKey: "AIza...",
+      authDomain: "your-project.firebaseapp.com",
+      projectId: "your-project",
+      storageBucket: "your-project.firebasestorage.app",
+      messagingSenderId: "123456789",
+      appId: "1:123456789:web:abc123",
+      measurementId: "G-XXXXXXXXXX"   // only present if Analytics is enabled
+    };
+    ```
+  </Step>
+
+  <Step title="Enable Authentication">
+    1. In the Firebase Console sidebar, go to **Build** > **Authentication**.
+    2. Click **Get started** if prompted.
+    3. Select the **Sign-in method** tab.
+    4. Enable **Google**:
+       - Toggle it on.
+       - Set a public-facing project name (shown to users on the OAuth consent screen).
+       - Select a support email address.
+       - Click **Save**.
+    5. Enable **Anonymous**:
+       - Toggle it on and click **Save**.
+
+    <Note>
+      Anonymous authentication lets users calculate rewards without signing in. Calculations and saved preferences are tied to the anonymous session until the user signs in with Google.
+    </Note>
+
+    #### OAuth consent screen
+
+    If this is the first time you enable Google Sign-in, Google may require you to configure the OAuth consent screen in [Google Cloud Console](https://console.cloud.google.com/) for the linked project:
+
+    1. Navigate to **APIs & Services** > **OAuth consent screen**.
+    2. Choose **External** as the user type unless you are restricting access to a Google Workspace organization.
+    3. Fill in the required fields: app name, user support email, and developer contact.
+    4. Under **Authorized domains**, add your deployment domain (for example, `ccreward.app` or your custom domain).
+    5. Save and proceed through the remaining steps.
+  </Step>
+
+  <Step title="Enable Firestore Database">
+    1. In the Firebase Console sidebar, go to **Build** > **Firestore Database**.
+    2. Click **Create database**.
+    3. Choose your preferred **Cloud Firestore location**. Pick a region close to your users. This cannot be changed later.
+    4. Start in **production mode** — this disables all reads and writes by default until you define security rules.
+    5. Click **Enable**.
+
+    <Warning>
+      Starting in production mode means your app will not be able to read or write data until you deploy Firestore security rules that permit authenticated access. Make sure to configure rules before testing.
+    </Warning>
+  </Step>
+
+  <Step title="Copy configuration values to .env.local">
+    In your project root, create (or update) `.env.local` with the values from the `firebaseConfig` object you copied in step 2:
+
+    ```env .env.local
+    NEXT_PUBLIC_FIREBASE_API_KEY=AIza...
+    NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
+    NEXT_PUBLIC_FIREBASE_PROJECT_ID=your-project
+    NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your-project.firebasestorage.app
+    NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=123456789
+    NEXT_PUBLIC_FIREBASE_APP_ID=1:123456789:web:abc123
+    NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID=G-XXXXXXXXXX
+    ```
+
+    The `NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID` variable is optional and only needed if you enabled Firebase Analytics when creating the project.
+
+    See [Environment variables](/self-hosting/environment-variables) for the full list of variables and their descriptions.
+  </Step>
+</Steps>
+
+## Troubleshooting
+
+**Authentication errors** — Verify that both **Google Sign-in** and **Anonymous** authentication methods are enabled in the Firebase Console under Authentication > Sign-in method.
+
+**Firestore permission denied** — Check that your Firestore security rules allow reads and writes for authenticated users. After deploying rules in production mode, test them using the Firebase Console's **Rules Playground**.
+
+**Missing environment variables** — If any of the six required `NEXT_PUBLIC_FIREBASE_*` variables are absent, the app's `src/envValidator.js` will log a warning on startup and authentication features will be unavailable.
