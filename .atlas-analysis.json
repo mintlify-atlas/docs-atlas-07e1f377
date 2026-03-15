@@ -1,0 +1,96 @@
+{
+  "projectType": "saas",
+  "projectName": "CCReward",
+  "projectDescription": "A comprehensive web app to calculate, compare, and optimize credit card rewards across banks in India and Singapore.",
+  "theme": "almond",
+  "primaryColor": "#1976D2",
+  "lightColor": "#42A5F5",
+  "darkColor": "#0D47A1",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "how-it-works"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/reward-calculator",
+              "features/best-card-finder",
+              "features/transfer-calculator",
+              "features/mcc-lookup",
+              "features/my-cards"
+            ]
+          },
+          {
+            "group": "Account & Auth",
+            "pages": [
+              "account/authentication",
+              "account/usage-limits",
+              "account/managing-cards"
+            ]
+          },
+          {
+            "group": "Supported Banks",
+            "pages": [
+              "banks/india",
+              "banks/singapore"
+            ]
+          },
+          {
+            "group": "Self-Hosting",
+            "pages": [
+              "self-hosting/setup",
+              "self-hosting/firebase-configuration",
+              "self-hosting/environment-variables"
+            ]
+          },
+          {
+            "group": "Resources",
+            "pages": [
+              "faq",
+              "contributing",
+              "privacy-and-terms"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Reward calculator for specific bank and card by MCC (Merchant Category Code)",
+    "Best card finder that ranks all user cards for a given spend",
+    "Points transfer calculator for airline and hotel partners",
+    "MCC lookup to find merchant category codes",
+    "My Cards portfolio to track owned credit cards",
+    "Multi-region support for India and Singapore",
+    "Firebase authentication with Google Sign-in and anonymous access",
+    "Usage limit system per feature for unauthenticated users",
+    "Dark mode and responsive design",
+    "Mobile apps available on iOS and Android"
+  ],
+  "publicApiSurface": [
+    "GET /v4/bank?country={region} — List all banks for a region",
+    "GET /v4/card?bank={bank}&country={region} — List cards for a bank",
+    "GET /v4/mcc?search={query} — Search merchant category codes",
+    "GET /v4/cardQuestions?bank={bank}&card={card} — Fetch dynamic card questions",
+    "POST /v4/calculateRewards — Calculate rewards for a specific card and spend",
+    "POST /v4/bestCardQuestions — Fetch questions for best card comparison",
+    "POST /v4/calculateBestCard — Compare all user cards and rank them",
+    "POST /v4/transfer — Calculate point transfers to airline/hotel partners",
+    "GET /v4/card/detail?bank={bank}&card={card}&country={region} — Fetch card details",
+    "GET /v4/goals?bank={bank}&card={card}&country={region} — Fetch card goals",
+    "POST /v4/user/cards — Add a card to user portfolio",
+    "PATCH /v4/user/cards — Update a card in user portfolio",
+    "DELETE /v4/user/cards — Remove a card from user portfolio",
+    "GET /v4/user/cards — Get all cards for authenticated user",
+    "PUT /v4/user/cards — Bulk sync user cards"
+  ]
+}
